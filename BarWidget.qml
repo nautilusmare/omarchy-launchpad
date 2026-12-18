@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -125,8 +126,8 @@ Panel {
     && Model.launchResult(root.next) === ""
     && root.next.netMs - root.nowMs <= (root.noteworthy ? 86400000 : 3600000)
     && root.next.netMs - root.nowMs > -Model.LIFTOFF_GRACE_MS
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
@@ -218,15 +219,15 @@ Panel {
   // ---- IPC ----
   IpcHandler {
     target: root.ipcTarget
-    function open(): void { root.open() }
-    function close(): void { root.close() }
-    function show(): void { root.open() }
-    function hide(): void { root.close() }
-    function toggle(): void { root.toggle() }
-    function refresh(): string { root.refreshNow(); return "ok" }
-    function watch(): string { root.watch(); return "ok" }
-    function replay(): string { root.replay(); return "ok" }
-    function status(): string { return root.diagnostic() }
+    function open() { root.open() }
+    function close() { root.close() }
+    function show() { root.open() }
+    function hide() { root.close() }
+    function toggle() { root.toggle() }
+    function refresh() { root.refreshNow(); return "ok" }
+    function watch() { root.watch(); return "ok" }
+    function replay() { root.replay(); return "ok" }
+    function status() { return root.diagnostic() }
   }
 
   // ---- click handling ----
